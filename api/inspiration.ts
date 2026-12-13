@@ -1,6 +1,6 @@
-import { inspirations } from '../src/data/inspirations';
-import { createGenerator } from '../server/generate';
-import { openAiBrief, wikimediaReference } from '../server/providers';
+import { inspirations } from '../src/data/inspirations.js';
+import { createGenerator } from '../server/generate.js';
+import { openAiBrief, wikimediaReference } from '../server/providers.js';
 
 const key = process.env.OPENAI_API_KEY;
 const agent = process.env.WIKIMEDIA_USER_AGENT;

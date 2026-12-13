@@ -1,5 +1,5 @@
-import { media } from './media';
-import type { Inspiration } from '../services/inspiration';
+import { media } from './media.js';
+import type { Inspiration } from '../services/inspiration.js';
 
 const unsplash = {
   licence: 'Unsplash',

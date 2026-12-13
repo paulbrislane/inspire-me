@@ -1,5 +1,5 @@
-import type { Inspiration } from '../src/services/inspiration';
-import type { BriefProvider, ReferenceProvider } from './providers';
+import type { Inspiration } from '../src/services/inspiration.js';
+import type { BriefProvider, ReferenceProvider } from './providers.js';
 
 const minute = 60_000;
 const cacheLifetime = 15 * minute;

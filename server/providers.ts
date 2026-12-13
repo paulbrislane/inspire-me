@@ -4,7 +4,7 @@ import {
   isRecord,
   readInspiration,
   type Inspiration,
-} from '../src/services/inspiration';
+} from '../src/services/inspiration.js';
 
 export type ReferenceProvider = (
   seed: Inspiration,
