@@ -1,0 +1,146 @@
+.spread {
+  display: grid;
+  grid-template-areas: 'subject' 'reference' 'notes';
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.spread[data-leading='false'] {
+  animation: reveal var(--reveal) var(--ease-out) both;
+}
+
+.subject {
+  grid-area: subject;
+  min-width: 0;
+}
+
+.subject h2 {
+  margin: var(--space-1) 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 6.1vw, 4.9rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.description,
+.challenge p {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--muted);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.reference {
+  grid-area: reference;
+  min-width: 0;
+  margin: 0;
+}
+
+.frame {
+  display: grid;
+  position: relative;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--mount);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem var(--space-2);
+  padding-block-start: var(--space-2);
+  color: var(--muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.imageFallback {
+  display: grid;
+  gap: var(--space-1);
+  align-content: center;
+  max-width: 32ch;
+  max-height: 100%;
+  padding: var(--space-2);
+  overflow: auto;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.imageFallback p,
+.mood p {
+  margin: 0;
+}
+
+.notes {
+  display: grid;
+  grid-area: notes;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.mood,
+.challenge {
+  border-top: var(--rule);
+  padding-top: var(--space-2);
+}
+
+.mood p {
+  margin-top: 0.15rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.1vw, 2.25rem);
+  font-style: italic;
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+}
+
+.challenge p {
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+}
+
+.challenge h3 {
+  color: var(--accent);
+}
+
+@media (min-width: 54rem) {
+  .spread {
+    grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'reference subject' 'reference notes';
+    column-gap: clamp(1.5rem, 4.1vw, 4.5rem);
+    row-gap: var(--space-3);
+  }
+
+  .subject h2 {
+    font-size: clamp(3.1rem, 4.5vw, 4.9rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spread[data-leading='false'] {
+    animation: none;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}

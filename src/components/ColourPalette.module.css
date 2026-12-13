@@ -1,0 +1,152 @@
+.palette {
+  container-type: inline-size;
+}
+
+.paletteHeader {
+  display: flex;
+  min-height: 1.35rem;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.15rem var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.copyHint,
+.copyError {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.copyError {
+  margin-top: var(--space-2);
+  color: var(--accent);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  flex-direction: column;
+  padding: 0 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.swatch:focus-visible {
+  outline-offset: 0.1rem;
+}
+
+.swatchColour {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(2.8rem, 6vw, 5.15rem);
+  margin-bottom: var(--space-1);
+}
+
+.swatchName,
+.swatchHex {
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.swatchName {
+  font-weight: 650;
+}
+
+.swatchHex {
+  margin-top: 0.125rem;
+  color: var(--muted);
+  font-family: ui-monospace, 'Courier New', monospace;
+  user-select: text;
+}
+
+.copyIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(0.125rem);
+  transition:
+    opacity var(--quick) var(--ease-out),
+    transform var(--quick) var(--ease-out);
+}
+
+.copyIcon::before,
+.copyIcon::after {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.5rem;
+  border: 1px solid;
+  border-radius: 1px;
+  content: '';
+}
+
+.copyIcon::before {
+  translate: 0.125rem -0.125rem;
+}
+
+.copyIcon::after {
+  translate: -0.0625rem 0.0625rem;
+  background: var(--paper);
+}
+
+.swatch:hover .copyIcon,
+.swatch:focus-visible .copyIcon,
+.swatch:active .copyIcon,
+.swatch[data-copied='true'] .copyIcon {
+  opacity: 1;
+  transform: none;
+}
+
+.swatch[data-copied='true'] .copyIcon::before {
+  display: none;
+}
+
+.swatch[data-copied='true'] .copyIcon::after {
+  width: 0.55rem;
+  height: 0.3rem;
+  border-width: 0 0 1px 1px;
+  border-radius: 0;
+  rotate: -45deg;
+  translate: 0 -0.0625rem;
+}
+
+@media (min-width: 26rem) {
+  .swatchName {
+    font-size: 0.75rem;
+  }
+}
+
+@container (max-width: 17rem) {
+  .swatches {
+    grid-template-columns: repeat(auto-fit, minmax(min(3.6rem, 100%), 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copyIcon {
+    transition: none;
+  }
+}

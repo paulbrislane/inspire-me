@@ -1,0 +1,99 @@
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  font-size: 100%;
+  --paper: #f7f5ee;
+  --mount: #ede9de;
+  --ink: #22231e;
+  --muted: #56564d;
+  --line: #cac5b8;
+  --accent: #a03c2a;
+  --accent-hover: #802c1d;
+  --on-accent: #fff9ee;
+  --font-sans: 'Instrument Sans', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --space-1: 0.375rem;
+  --space-2: 0.625rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --gutter: clamp(1rem, 4.2vw, 4.5rem);
+  --spread-width: 82rem;
+  --rule: 1px solid var(--line);
+  --quick: 160ms;
+  --reveal: 320ms;
+  --ease-out: cubic-bezier(0.18, 0.7, 0.28, 1);
+  --focus: 2px solid var(--accent);
+  --masthead-layer: 1;
+  scroll-padding-block-start: 5.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 0.25rem;
+}
+
+::selection {
+  background: #ebbfac;
+  color: var(--ink);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

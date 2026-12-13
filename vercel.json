@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "devCommand": "npm run dev -- --port $PORT",
+  "functions": {
+    "api/inspiration.ts": {
+      "maxDuration": 10,
+      "includeFiles": "public/images/*-480.webp"
+    }
+  }
+}

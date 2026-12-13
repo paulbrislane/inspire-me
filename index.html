@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <meta
+      name="description"
+      content="An artist’s prompt book. Draw a creative brief with a subject, five colours, a visual reference and an optional challenge."
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link
+      rel="preload"
+      href="/fonts/instrument-serif.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="/images/lake-480.webp 480w, /images/lake-800.webp 800w, /images/lake-1440.webp 1440w"
+      imagesizes="(min-width: 90rem) 46rem, (min-width: 54rem) 55vw, 95vw"
+      fetchpriority="high"
+    />
+    <title>inspire'me — An artist’s prompt book</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript
+      >Enable JavaScript to draw a creative brief from inspire'me.</noscript
+    >
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
